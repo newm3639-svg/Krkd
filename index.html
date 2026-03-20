@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Eid Mubarak - A Blessed Celebration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0a2f2a 0%, #0a1f1f 100%);
+            font-family: 'Poppins', 'Segoe UI', 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            cursor: default;
+        }
+
+        /* Starfield & Sparkle Canvas */
+        #canvas-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Main Card Container */
+        .eid-card {
+            position: relative;
+            z-index: 20;
+            background: rgba(10, 25, 20, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 80px 40px 80px 40px;
+            padding: 2.5rem 3rem;
+            margin: 2rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            text-align: center;
+            transition: transform 0.4s ease;
+            animation: floatCard 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatCard {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-12px); }
+        }
+
+        /* Lantern Group */
+        .lanterns {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .lantern {
+            position: absolute;
+            filter: drop-shadow(0 0 12px rgba(255, 160, 60, 0.7));
+            animation: swayLantern 6s infinite alternate ease-in-out;
+            transform-origin: top center;
+        }
+
+        .lantern svg {
+            width: 70px;
+            height: 90px;
+            filter: drop-shadow(0 0 5px gold);
+        }
+
+        @keyframes swayLantern {
+            0% { transform: rotate(-3deg) translateX(-5px); }
+            100% { transform: rotate(4deg) translateX(8px); }
+        }
+
+        /* Main Title */
+        .arabic-title {
+            font-size: 3.2rem;
+            font-weight: 600;
+            color: #f9e7b3;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px #ffb347, 0 0 30px #d4af37;
+            margin-bottom: 0.5rem;
+            font-family: 'Times New Roman', 'Amiri', serif;
+        }
+
+        h1 {
+            font-size: 4rem;
+            background: linear-gradient(135deg, #FFE6B0, #FFB347, #F4C542);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(255, 200, 50, 0.6);
+            margin: 0.5rem 0;
+            letter-spacing: 2px;
+        }
+
+        .glow-text {
+            animation: pulseGlow 2.2s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { text-shadow: 0 0 5px #ffcc33, 0 0 10px #ffaa22; }
+            100% { text-shadow: 0 0 25px #ffdd77, 0 0 35px #ffaa33; }
+        }
+
+        .description {
+            font-size: 1.4rem;
+            color: #f8f3e0;
+            background: rgba(0, 0, 0, 0.4);
+            display: inline-block;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            backdrop-filter: blur(5px);
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+
+        .blessing {
+            font-size: 1.2rem;
+            max-width: 550px;
+            margin: 1rem auto;
+            color: #fff3cf;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* Decorative divider */
+        .divider {
+            width: 180px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, gold, #f7b42c, transparent);
+            margin: 1.2rem auto;
+            border-radius: 5px;
+        }
+
+        /* Interactive button */
+        .dua-btn {
+            background: rgba(255, 200, 80, 0.2);
+            border: 1.5px solid #ffcd7e;
+            color: #ffeaac;
+            font-size: 1rem;
+            padding: 0.7rem 1.6rem;
+            margin-top: 1.4rem;
+            border-radius: 40px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .dua-btn:hover {
+            background: rgba(255, 200, 80, 0.6);
+            color: #1f2a1b;
+            border-color: #fff0b5;
+            box-shadow: 0 0 18px gold;
+            transform: scale(1.02);
+        }
+
+        /* Sparkle container (floating particles) */
+        .sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .spark {
+            position: absolute;
+            background: radial-gradient(circle, #fff7b0, #ffdd88);
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkleFloat 4s infinite;
+        }
+
+        @keyframes sparkleFloat {
+            0% { opacity: 0; transform: scale(0) translateY(0px); }
+            20% { opacity: 0.9; transform: scale(1) translateY(-10px); }
+            80% { opacity: 0.5; transform: scale(0.6) translateY(-30px); }
+            100% { opacity: 0; transform: scale(0) translateY(-60px); }
+        }
+
+        /* Crescent moon decoration */
+        .moon {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle at 30% 30%, #fff9cf, #f9e186);
+            clip-path: polygon(50% 0%, 85% 25%, 85% 75%, 50% 100%, 15% 75%, 15% 25%);
+            border-radius: 50%;
+            filter: blur(3px);
+            opacity: 0.8;
+            animation: moonGlow 5s infinite alternate;
+            z-index: 10;
+            box-shadow: 0 0 40px #fce570;
+        }
+
+        @keyframes moonGlow {
+            0% { opacity: 0.6; box-shadow: 0 0 15px #ffda77; transform: scale(1);}
+            100% { opacity: 1; box-shadow: 0 0 35px #ffe2a4; transform: scale(1.02);}
+        }
+
+        /* stars twinkle (css) */
+        .star-twinkle {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: twink 3s infinite alternate;
+            z-index: 2;
+        }
+
+        @keyframes twink {
+            0% { opacity: 0.2; transform: scale(0.8);}
+            100% { opacity: 1; transform: scale(1.2);}
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 700px) {
+            .eid-card {
+                padding: 1.5rem 2rem;
+                margin: 1rem;
+            }
+            h1 {
+                font-size: 2.4rem;
+            }
+            .arabic-title {
+                font-size: 2rem;
+            }
+            .description {
+                font-size: 1rem;
+            }
+            .lantern svg {
+                width: 45px;
+                height: 60px;
+            }
+            .moon {
+                width: 50px;
+                height: 50px;
+                top: 15px;
+                right: 15px;
+            }
+        }
+
+        /* mini floating patterns */
+        .pattern-bg {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 40%, rgba(255,215,0,0.05) 2%, transparent 2.5%);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 12px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #cdd1b5;
+            z-index: 20;
+            background: rgba(0,0,0,0.3);
+            padding: 4px;
+            backdrop-filter: blur(4px);
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Dynamic Canvas for glowing orbs / particles -->
+<canvas id="canvas-stars"></canvas>
+
+<!-- Lanterns decorative floating elements -->
+<div class="lanterns" id="lanternContainer"></div>
+
+<!-- Sparkle effect container -->
+<div class="sparkles" id="sparkleContainer"></div>
+
+<!-- Main card content -->
+<div class="eid-card">
+    <div class="arabic-title">✨ عيد مبارك ✨</div>
+    <h1 class="glow-text">🌙 EID MUBARAK 🌙</h1>
+    <div class="divider"></div>
+    <div class="description">🌟 Blessed Celebration of Sacrifice & Joy 🌟</div>
+    <p class="blessing">💫 May the divine blessings of Allah fill your life with peace, prosperity, and endless happiness. 💫<br>
+    ✨ Taqabbalallahu minna wa minkum ✨</p>
+    <button class="dua-btn" id="blessingBtn">🕋 Send a Special Dua 🕋</button>
+</div>
+
+<!-- Crescent Moon & extra stars -->
+<div class="moon"></div>
+<div class="pattern-bg"></div>
+<footer>🕌 Eid Al-Fitr Mubarak • Blessed Moments 🕌</footer>
+
+<script>
+    (function() {
+        // ---------- CREATE FLOATING LANTERNS (SVG based) ----------
+        const lanternContainer = document.getElementById('lanternContainer');
+        const lanternColors = ['#F4A261', '#E9C46A', '#FFB347', '#F4C542', '#E6B422'];
+        const lanternCount = 5;
+        
+        function createLantern(index) {
+            const div = document.createElement('div');
+            div.classList.add('lantern');
+            const randomLeft = Math.random() * 85 + 5; // vw percentage
+            const randomTop = Math.random() * 70 + 5;
+            const delay = Math.random() * 5;
+            const duration = 5 + Math.random() * 4;
+            const sizeScale = 0.7 + Math.random() * 0.6;
+            div.style.left = randomLeft + '%';
+            div.style.top = randomTop + '%';
+            div.style.animationDuration = duration + 's';
+            div.style.animationDelay = delay + 's';
+            const colorChoice = lanternColors[index % lanternColors.length];
+            // SVG Lantern design - elegant & Islamic geometric hint
+            div.innerHTML = `
+                <svg viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: ${55 * sizeScale}px; height: ${80 * sizeScale}px;">
+                    <path d="M30 10 L45 25 L45 55 L30 70 L15 55 L15 25 L30 10Z" fill="${colorChoice}" stroke="#FFD966" stroke-width="1.5" stroke-opacity="0.9"/>
+                    <rect x="27" y="55" width="6" height="18" fill="#C97E2A" rx="2" />
+                    <circle cx="30" cy="23" r="4" fill="#FADB67" />
+                    <path d="M22 30 L38 30 M22 38 L38 38 M22 46 L38 46" stroke="#FFE5A3" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M30 10 L30 2" stroke="#E9B35F" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="30" cy="6" r="2" fill="#F7D44A"/>
+                </svg>
+            `;
+            return div;
+        }
+        
+        for (let i = 0; i < lanternCount; i++) {
+            lanternContainer.appendChild(createLantern(i));
+        }
+        
+        // Additional sporadic lanterns on resize? but fine
+        
+        // ---------- SPARKLE GENERATOR (floating particles) ----------
+        const sparkleContainer = document.getElementById('sparkleContainer');
+        function createSparkle() {
+            const spark = document.createElement('div');
+            spark.classList.add('spark');
+            const size = 4 + Math.random() * 12;
+            spark.style.width = size + 'px';
+            spark.style.height = size + 'px';
+            spark.style.left = Math.random() * 100 + '%';
+            spark.style.top = Math.random() * 100 + '%';
+            const durationVal = 2 + Math.random() * 3;
+            spark.style.animation = `sparkleFloat ${durationVal}s infinite`;
+            spark.style.animationDelay = Math.random() * 4 + 's';
+            spark.style.background = `radial-gradient(circle, #FFF3B0, #FFC857)`;
+            spark.style.boxShadow = `0 0 6px rgba(255,200,80,0.8)`;
+            sparkleContainer.appendChild(spark);
+            // auto remove after animation ends to avoid memory overload but keep it infinite loop; we can manage if too many
+            setTimeout(() => {
+                if(spark && spark.remove) spark.remove();
+            }, 8000);
+        }
+        
+        // generate sparkles periodically
+        setInterval(() => {
+            if (sparkleContainer.children.length < 45) {
+                createSparkle();
+            }
+        }, 700);
+        for (let i = 0; i < 18; i++) {
+            setTimeout(() => createSparkle(), i * 300);
+        }
+        
+        // ---------- CANVAS: GLOWING ORBS & FLOATING STARS (cinematic) ----------
+        const canvas = document.getElementById('canvas-stars');
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+        
+        let particles = [];
+        const PARTICLE_COUNT = 90;
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.radius = 1.5 + Math.random() * 4;
+                this.alpha = 0.3 + Math.random() * 0.6;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.3 + 0.2;
+                this.color = `rgba(255, 220, 120, ${this.alpha * 0.7})`;
+                this.pulse = Math.random() * Math.PI * 2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.pulse += 0.03;
+                if (this.x < -20) this.x = width + 20;
+                if (this.x > width + 20) this.x = -20;
+                if (this.y < -20) this.y = height + 20;
+                if (this.y > height + 20) this.y = -20;
+                // glow pulse effect
+                const glowIntensity = 0.5 + Math.sin(this.pulse) * 0.3;
+                this.currentGlow = glowIntensity;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 215, 100, ${0.4 + Math.sin(this.pulse) * 0.2})`;
+                ctx.fill();
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = '#f7c56e';
+                ctx.fillStyle = `rgba(255, 235, 150, 0.9)`;
+                ctx.arc(this.x, this.y, this.radius * 0.7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+        
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push(new Particle());
+            }
+        }
+        
+        function animateCanvas() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, width, height);
+            ctx.globalCompositeOperation = 'source-over';
+            // subtle background gradient effect for canvas
+            ctx.fillStyle = 'rgba(0,0,0,0)';
+            ctx.fillRect(0,0,width,height);
+            for (let p of particles) {
+                p.update();
+                p.draw();
+            }
+            // draw extra twinkling stars (larger sporadic)
+            for(let i=0; i<30; i++) {
+                if (Math.random() > 0.97) {
+                    let x = Math.random() * width;
+                    let y = Math.random() * height;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 2, 0, Math.PI*2);
+                    ctx.fillStyle = `rgba(255, 245, 180, ${0.3+Math.random()*0.5})`;
+                    ctx.fill();
+                }
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+        
+        resizeCanvas();
+        initParticles();
+        animateCanvas();
+        
+        // ---------- ADDITIONAL STAR TWINKLE ELEMENTS (DOM stars) ----------
+        function addFixedStars() {
+            const starsCount = 55;
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star-twinkle');
+                const size = 2 + Math.random() * 5;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                star.style.animationDuration = 1.5 + Math.random() * 3 + 's';
+                star.style.backgroundColor = `rgba(255, 235, 150, ${0.5+Math.random()*0.5})`;
+                star.style.position = 'absolute';
+                star.style.pointerEvents = 'none';
+                star.style.zIndex = '3';
+                document.body.appendChild(star);
+            }
+        }
+        addFixedStars();
+        
+        // ---------- BUTTON INTERACTION: "Send a Special Dua" with Floating Toast & Lantern burst ----------
+        const duaBtn = document.getElementById('blessingBtn');
+        
+        function showFloatingMessage(text, emoji = '🤲') {
+            const msgDiv = document.createElement('div');
+            msgDiv.innerText = `${emoji}  ${text}  ${emoji}`;
+            msgDiv.style.position = 'fixed';
+            msgDiv.style.bottom = '30%';
+            msgDiv.style.left = '50%';
+            msgDiv.style.transform = 'translateX(-50%)';
+            msgDiv.style.backgroundColor = 'rgba(0,0,0,0.75)';
+            msgDiv.style.backdropFilter = 'blur(18px)';
+            msgDiv.style.color = '#ffecb3';
+            msgDiv.style.padding = '14px 28px';
+            msgDiv.style.borderRadius = '70px';
+            msgDiv.style.fontSize = '1.25rem';
+            msgDiv.style.fontWeight = 'bold';
+            msgDiv.style.border = '1px solid #ffcf4a';
+            msgDiv.style.boxShadow = '0 0 35px gold';
+            msgDiv.style.zIndex = '200';
+            msgDiv.style.whiteSpace = 'nowrap';
+            msgDiv.style.fontFamily = 'inherit';
+            msgDiv.style.letterSpacing = '1px';
+            msgDiv.style.textAlign = 'center';
+            msgDiv.style.pointerEvents = 'none';
+            document.body.appendChild(msgDiv);
+            setTimeout(() => {
+                msgDiv.style.transition = 'all 0.6s ease';
+                msgDiv.style.opacity = '0';
+                msgDiv.style.transform = 'translateX(-50%) translateY(-30px)';
+                setTimeout(() => msgDiv.remove(), 800);
+            }, 2400);
+        }
+        
+        // create festive lantern burst effect on click
+        function burstLanterns() {
+            for (let i = 0; i < 12; i++) {
+                const miniLantern = document.createElement('div');
+                miniLantern.innerHTML = `🌙✨`;
+                miniLantern.style.position = 'fixed';
+                miniLantern.style.fontSize = (20 + Math.random() * 28) + 'px';
+                miniLantern.style.left = (Math.random() * 80 + 10) + '%';
+                miniLantern.style.top = (Math.random() * 70 + 15) + '%';
+                miniLantern.style.opacity = '0.9';
+                miniLantern.style.zIndex = '999';
+                miniLantern.style.pointerEvents = 'none';
+                miniLantern.style.transition = 'transform 1s ease-out, opacity 1s';
+                miniLantern.style.transform = 'scale(0.5)';
+                miniLantern.style.filter = 'drop-shadow(0 0 8px gold)';
+                document.body.appendChild(miniLantern);
+                requestAnimationFrame(() => {
+                    miniLantern.style.transform = `scale(1.4) translateY(${-40 + Math.random() * 60}px) rotate(${Math.random() * 30 - 15}deg)`;
+                    miniLantern.style.opacity = '0';
+                });
+                setTimeout(() => miniLantern.remove(), 1100);
+            }
+        }
+        
+        const duas = [
+            "🤲 May Allah accept your good deeds 🤲",
+            "🌟 Taqabbalallahu minna wa minkum 🌟",
+            "🕋 JazakAllah Khair – Eid Mubarak! 🕋",
+            "💖 Blessings of peace, unity and joy 💖",
+            "🌙 May your prayers be answered 🌙",
+            "✨ Allahumma ballighna Ramadan & Eid ✨"
+        ];
+        
+        duaBtn.addEventListener('click', () => {
+            const randomDua = duas[Math.floor(Math.random() * duas.length)];
+            showFloatingMessage(randomDua, '🤲');
+            burstLanterns();
+            // temporary golden flash effect on card
+            const card = document.querySelector('.eid-card');
+            card.style.transition = 'box-shadow 0.2s';
+            card.style.boxShadow = '0 0 45px rgba(255, 200, 50, 0.8)';
+            setTimeout(() => {
+                card.style.boxShadow = '0 30px 50px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.2)';
+            }, 400);
+            
+            // Also create some floating "Eid Mubarak" text particles
+            for (let i=0;i<6;i++) {
+                let tag = document.createElement('div');
+                tag.innerText = '🌙✨';
+                tag.style.position = 'fixed';
+                tag.style.left = (event.clientX ? event.clientX + (Math.random() * 80 - 40) : window.innerWidth/2) + 'px';
+                tag.style.top = (event.clientY ? event.clientY + (Math.random() * 50 - 25) : window.innerHeight/2) + 'px';
+                tag.style.fontSize = '24px';
+                tag.style.pointerEvents = 'none';
+                tag.style.opacity = '1';
+                tag.style.transition = 'all 1s';
+                tag.style.zIndex = '1000';
+                document.body.appendChild(tag);
+                setTimeout(() => {
+                    tag.style.opacity = '0';
+                    tag.style.transform = 'translateY(-45px) scale(0.6)';
+                    setTimeout(() => tag.remove(), 1000);
+                }, 50);
+            }
+        });
+        
+        // Optional: add a subtle background audio permission? no audio to keep light, but we add a gentle floating pattern
+        // additional effect: create "eid mubarak" calligraphy hint via CSS
+        const styleExtra = document.createElement('style');
+        styleExtra.textContent = `
+            .eid-card::before {
+                content: "☪";
+                font-size: 130px;
+                position: absolute;
+                bottom: -35px;
+                left: -35px;
+                opacity: 0.08;
+                font-family: monospace;
+                color: #ffd966;
+                pointer-events: none;
+                transform: rotate(-15deg);
+            }
+            .eid-card::after {
+                content: "⭐";
+                font-size: 100px;
+                position: absolute;
+                top: -20px;
+                right: -20px;
+                opacity: 0.1;
+                pointer-events: none;
+            }
+        `;
+        document.head.appendChild(styleExtra);
+        
+        // preload smoothness
+        console.log('Eid Mubarak Interactive Greetings Loaded');
+    })();
+</script>
+</body>
+</html>
+```
